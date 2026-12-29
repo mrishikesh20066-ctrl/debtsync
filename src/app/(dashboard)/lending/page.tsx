@@ -30,7 +30,7 @@ export default function LendingPage() {
   const [friendId, setFriendId] = useState("");
   const [amount, setAmount] = useState("15000");
   const [reason, setReason] = useState("");
-  const [startDate, setStartDate] = useState(new Date().toISOString().slice(0, 10));
+  const [startDate, setStartDate] = useState("");
   const [months, setMonths] = useState("3");
   const [interestType, setInterestType] = useState<InterestType>("percent_monthly");
   const [method, setMethod] = useState<CalculationMethod>("simple");
@@ -87,6 +87,7 @@ export default function LendingPage() {
   }
 
   useEffect(() => {
+    setStartDate(new Date().toISOString().slice(0, 10));
     loadData();
   }, []);
 
@@ -295,3 +296,4 @@ export default function LendingPage() {
     </div>
   );
 }
+
