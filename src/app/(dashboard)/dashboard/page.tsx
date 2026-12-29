@@ -136,8 +136,8 @@ export default function DashboardPage() {
       label: "Pending Receivables",
       value: pendingReceivables,
       icon: Clock,
-      iconColor: "text-blue-400",
-      iconBg: "bg-blue-500/10 border-blue-500/20",
+      iconColor: "text-emerald-400",
+      iconBg: "bg-emerald-500/10 border-emerald-500/20",
       hoverBorder: "hover:border-blue-500/40",
     },
     {
@@ -172,7 +172,7 @@ export default function DashboardPage() {
         </div>
         <Link
           href="/lending"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.98] px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-blue-600/20 transition-all"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-zinc-950 font-semibold active:scale-[0.98] px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-emerald-500/25 transition-all"
         >
           <Plus className="h-4 w-4" />
           New Transaction
@@ -190,7 +190,7 @@ export default function DashboardPage() {
               initial="hidden"
               animate="visible"
               variants={cardVariants}
-              className={`group rounded-2xl border border-zinc-800/80 bg-zinc-900/70 backdrop-blur-sm p-5 transition-colors duration-200 ${kpi.hoverBorder}`}
+              className={`group rounded-2xl border border-emerald-500/15 bg-[#08110d]/80 backdrop-blur-sm p-5 transition-colors duration-200 ${kpi.hoverBorder}`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-zinc-400">
@@ -220,7 +220,7 @@ export default function DashboardPage() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.22, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-2 rounded-2xl border border-zinc-800/80 bg-zinc-900/70 backdrop-blur-sm p-6"
+          className="lg:col-span-2 rounded-2xl border border-emerald-500/15 bg-[#08110d]/80 backdrop-blur-sm p-6"
         >
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-semibold text-white">Financial Summary</h2>
@@ -232,7 +232,7 @@ export default function DashboardPage() {
           ) : !hasChartData ? (
             <div className="h-64 flex flex-col items-center justify-center rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 text-center px-6">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/10 border border-blue-500/20 mb-3">
-                <BarChart3 className="h-6 w-6 text-blue-400" />
+                <BarChart3 className="h-6 w-6 text-emerald-400" />
               </div>
               <p className="text-sm font-medium text-zinc-200">
                 No lending activity yet
@@ -269,7 +269,7 @@ export default function DashboardPage() {
                     tickLine={false}
                   />
                   <Tooltip
-                    cursor={{ fill: "rgba(59, 130, 246, 0.08)" }}
+                    cursor={{ fill: "rgba(16, 185, 129, 0.08)" }}
                     formatter={(val) => [
                       formatCurrency(Number(val ?? 0)),
                       "Amount",
@@ -286,7 +286,7 @@ export default function DashboardPage() {
                   />
                   <Bar
                     dataKey="amount"
-                    fill="#2563eb"
+                    fill="#10b981"
                     radius={[8, 8, 0, 0]}
                     maxBarSize={56}
                   />
@@ -300,7 +300,7 @@ export default function DashboardPage() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.28, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl border border-zinc-800/80 bg-zinc-900/70 backdrop-blur-sm p-6 flex flex-col"
+          className="rounded-2xl border border-emerald-500/15 bg-[#08110d]/80 backdrop-blur-sm p-6 flex flex-col"
         >
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold text-white">
@@ -353,3 +353,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+

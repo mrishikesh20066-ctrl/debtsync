@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import {
   LayoutDashboard,
-  Users,
-  MessageSquare,
   ArrowUpRight,
   ArrowDownLeft,
   ShieldCheck,
+  MessageSquare,
+  Users,
   Bell,
 } from "lucide-react";
 
@@ -22,37 +23,67 @@ const navItems = [
   { href: "/notifications", label: "Notifications", icon: Bell },
 ];
 
-export function Sidebar() {
+export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden md:flex md:w-64 md:flex-col border-r border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
-      <div className="flex items-center gap-2 px-3 py-2 mb-6">
-        <div className="h-8 w-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm">
-          DS
-        </div>
-        <span className="font-semibold text-lg tracking-tight">DebtSync</span>
-      </div>
+    <aside className="hidden md:flex md:flex-col w-64 shrink-0 border-r border-emerald-500/15 bg-[#060c09]/95 backdrop-blur-xl px-4 py-6">
+      {/* Brand Logo */}
+      <Link href="/dashboard" className="flex items-center gap-3 px-2 mb-8 group">
+        <img
+          src="/debtsync-logo.png"
+          alt="DebtSync Logo"
+          className="h-9 w-9 rounded-xl object-contain ring-1 ring-emerald-400/25 shadow-md shadow-emerald-950/60 group-hover:scale-105 transition-transform"
+        />
+        <span className="text-lg font-semibold tracking-tight text-white">
+          Debt<span className="text-emerald-400">Sync</span>
+        </span>
+      </Link>
 
+      {/* Navigation */}
       <nav className="flex-1 space-y-1">
-        {navItems.map(({ href, label, icon: Icon }) => {
-          const active = pathname === href || pathname.startsWith(`${href}/`);
+        {navItems.map((item) => {
+          const isActive =
+            pathname === item.href || pathname.startsWith(`${item.href}/`);
+          const Icon = item.icon;
+
           return (
             <Link
-              key={href}
-              href={href}
-              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
-                active
-                  ? "bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300"
-                  : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              key={item.href}
+              href={item.href}
+              className={`relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                isActive
+                  ? "text-emerald-300"
+                  : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/60"
               }`}
             >
-              <Icon className="h-4 w-4" />
-              {label}
+              {isActive && (
+                <motion.span
+                  layoutId="sidebar-active-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  className="absolute inset-0 rounded-xl bg-emerald-500/12 border border-emerald-500/25 shadow-[inset_0_1px_0_rgba(52,211,153,0.12)]"
+                />
+              )}
+              <Icon
+                className={`relative z-10 h-4 w-4 ${
+                  isActive ? "text-emerald-400" : "text-zinc-500"
+                }`}
+              />
+              <span className="relative z-10">{item.label}</span>
             </Link>
           );
         })}
       </nav>
+
+      {/* Subtle footer badge */}
+      <div className="mt-auto rounded-xl border border-emerald-500/15 bg-emerald-950/20 px-3.5 py-3">
+        <p className="text-[11px] font-medium text-emerald-400">
+          Track • Settle • Stay in Sync
+        </p>
+        <p className="text-[11px] text-zinc-500 mt-0.5">
+          All balances synced in INR
+        </p>
+      </div>
     </aside>
   );
 }
