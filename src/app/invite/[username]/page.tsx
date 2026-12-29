@@ -1,11 +1,11 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { Suspense,  useEffect, useState  } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { UserPlus } from "lucide-react";
 
-export default function InvitePage() {
+function InviteContent() {
   const { username } = useParams<{ username: string }>();
   const router = useRouter();
   const supabase = createClient();
@@ -83,5 +83,13 @@ export default function InvitePage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function InvitePage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-center text-sm text-zinc-500">Loading invite...</div>}>
+      <InviteContent />
+    </Suspense>
   );
 }
