@@ -29,8 +29,10 @@ export default function DashboardPage() {
   const supabase = createClient();
   const [userId, setUserId] = useState<string | null>(null);
   const [loans, setLoans] = useState<LoanSummary[]>([]);
+  const [today, setToday] = useState<string>("");
 
   useEffect(() => {
+    setToday(new Date().toISOString().slice(0, 10));
     async function load() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return;
@@ -55,9 +57,9 @@ export default function DashboardPage() {
   const pendingReceivables = lent.reduce((s, l) => s + Number(l.remaining_principal), 0);
   const pendingPayables = borrowed.reduce((s, l) => s + Number(l.remaining_principal), 0);
 
-  const today = new Date().toISOString().slice(0, 10);
+  
   const overdue = loans.filter(
-    (l) => l.remaining_principal > 0 && l.due_date < today && l.status !== "rejected"
+    (l) => l.remaining_principal > 0 && Boolean(today) && l.due_date < today && l.status !== "rejected"
   );
 
   const chartData = [
@@ -145,4 +147,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
 
