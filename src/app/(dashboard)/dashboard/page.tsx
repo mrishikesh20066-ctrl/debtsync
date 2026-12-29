@@ -119,7 +119,7 @@ export default function DashboardPage() {
                 <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
                 <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                 <YAxis tick={{ fontSize: 12 }} />
-                <Tooltip formatter={(val: number) => formatCurrency(val)} />
+                <Tooltip formatter={(val) => formatCurrency(Number(val ?? 0))} />
                 <Bar dataKey="amount" fill="#2563eb" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -145,3 +145,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+
