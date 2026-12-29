@@ -87,7 +87,7 @@ export default function RegisterPage() {
           >
             <div className="absolute inset-0 rounded-3xl bg-emerald-500/20 blur-2xl" />
             <img
-              src="/debtsync-logo.png"
+              src="/debtsync-logo.jpg"
               alt="DebtSync Logo"
               className="relative h-56 w-56 object-contain rounded-3xl ring-1 ring-emerald-400/20 shadow-2xl"
             />
@@ -125,7 +125,7 @@ export default function RegisterPage() {
           {/* Mobile logo */}
           <div className="lg:hidden flex justify-center mb-5">
             <img
-              src="/debtsync-logo.png"
+              src="/debtsync-logo.jpg"
               alt="DebtSync Logo"
               className="h-24 w-24 object-contain rounded-2xl ring-1 ring-emerald-400/25 shadow-lg shadow-emerald-900/40"
             />
@@ -263,3 +263,4 @@ export default function RegisterPage() {
     </div>
   );
 }
+
